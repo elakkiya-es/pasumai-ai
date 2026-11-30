@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasumai AI – Leaf Health Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <h1 class="logo">Pasumai AI</h1>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>Check your leaf</h2>
+      <p>Take a clear photo of one leaf. Sri will tell you what the plant needs.</p>
+    </section>
+
+    <section class="upload-card">
+      <img id="preview" class="preview" alt="Your leaf photo" hidden>
+
+      <label class="btn btn-primary">
+        Take photo
+        <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+      </label>
+
+      <label class="btn btn-secondary">
+        Upload from gallery
+        <input type="file" id="gallery-input" accept="image/*" hidden>
+      </label>
+
+      <button id="check-btn" class="btn btn-check" disabled>Check leaf</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
