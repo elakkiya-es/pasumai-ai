@@ -88,3 +88,20 @@ body {
   color: #888888;
   cursor: not-allowed;
 }
+
+.result-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.result-card h3 {
+  margin-top: 0;
+  color: var(--green-dark);
+}
+
+.error {
+  color: #b00020;
+}
