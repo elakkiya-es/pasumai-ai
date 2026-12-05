@@ -1,11 +1,23 @@
-/* ---- Colours used across the app ---- */
+/* ---- Colours: palette 2 (forest, sand, ochre) ---- */
 :root {
-  --green-dark: #1f5f3a;
-  --green: #2e7d4f;
-  --green-light: #e6f2ea;
-  --cream: #fbf8ef;
-  --text: #1d2a22;
-  --muted: #5c6b62;
+  --bg: #f6f1e6;           /* page background */
+  --card: #ffffff;         /* white cards */
+  --header: #1f2a1f;       /* top bar */
+  --header-text: #ffffff;
+  --heading: #3e5a3f;      /* big titles */
+  --text: #1f2a1f;         /* normal text */
+  --muted: #5a5a4a;        /* softer text */
+  --btn-main: #3e5a3f;     /* Take photo */
+  --btn-main-text: #ffffff;
+  --btn-soft: #d9c7a3;     /* Upload from gallery */
+  --btn-soft-text: #1f2a1f;
+  --btn-accent: #b08d57;   /* Check leaf */
+  --btn-accent-text: #0b0f0d;
+  --disabled: #e4ddd0;
+  --disabled-text: #8a8577;
+  --error: #b3261e;
+  --overlay: rgba(246, 241, 230, 0.5);
+  --bg-photo: url("images/bg-light.webp");
 }
 
 * {
@@ -15,16 +27,19 @@
 body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  background: var(--cream);
+  background: var(--bg);
   color: var(--text);
   font-size: 18px;
   line-height: 1.5;
 }
 
 .top-bar {
-  background: var(--green-dark);
-  color: white;
+  background: var(--header);
+  color: var(--header-text);
   padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo {
@@ -41,7 +56,7 @@ body {
 .intro h2 {
   margin: 8px 0 4px;
   font-size: 28px;
-  color: var(--green-dark);
+  color: var(--heading);
 }
 
 .intro p {
@@ -49,14 +64,27 @@ body {
   color: var(--muted);
 }
 
-.upload-card {
-  background: white;
+.upload-card,
+.result-card {
+  background: var(--card);
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.upload-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.result-card {
+  margin-top: 16px;
+}
+
+.result-card h3 {
+  margin-top: 0;
+  color: var(--heading);
 }
 
 .preview {
@@ -79,29 +107,59 @@ body {
   cursor: pointer;
 }
 
-.btn-primary   { background: var(--green); color: white; }
-.btn-secondary { background: var(--green-light); color: var(--green-dark); }
-.btn-check     { background: #f2b705; color: var(--text); }
+.btn-primary   { background: var(--btn-main);   color: var(--btn-main-text); }
+.btn-secondary { background: var(--btn-soft);   color: var(--btn-soft-text); }
+.btn-check     { background: var(--btn-accent); color: var(--btn-accent-text); }
 
 .btn-check:disabled {
-  background: #dddddd;
-  color: #888888;
+  background: var(--disabled);
+  color: var(--disabled-text);
   cursor: not-allowed;
 }
 
-.result-card {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  margin-top: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-}
-
-.result-card h3 {
-  margin-top: 0;
-  color: var(--green-dark);
-}
-
 .error {
-  color: #b00020;
+  color: var(--error);
+}
+/* ---- Dark theme: same names, different values ---- */
+[data-theme="dark"] {
+  --bg: #0b0f0d;
+  --card: #1f2a1f;
+  --header: #1f2a1f;
+  --header-text: #d9c7a3;
+  --heading: #8ca98c;
+  --text: #e8e2d4;
+  --muted: #b5b8a8;
+  --btn-main: #8ca98c;
+  --btn-main-text: #0b0f0d;
+  --btn-soft: #3e5a3f;
+  --btn-soft-text: #d9c7a3;
+  --btn-accent: #b08d57;
+  --btn-accent-text: #0b0f0d;
+  --disabled: #2a332a;
+  --disabled-text: #6f776c;
+  --error: #f2a39b;
+  --overlay: rgba(11, 15, 13, 0.5);
+  --bg-photo: url("images/bg-dark.webp");
+}
+
+.theme-toggle {
+  background: transparent;
+  color: var(--header-text);
+  border: 1px solid var(--header-text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* ---- Photo background behind everything ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--overlay), var(--overlay)), var(--bg-photo);
+  background-size: cover;
+  background-position: center;
 }

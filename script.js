@@ -80,3 +80,19 @@ function showResult(data) {
   resultBox.hidden = false;
   resultBox.scrollIntoView({ behavior: "smooth" });
 }
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
+  localStorage.setItem("theme", theme);
+}
+
+const savedTheme = localStorage.getItem("theme");
+const phoneLikesDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(savedTheme || (phoneLikesDark ? "dark" : "light"));
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  setTheme(current === "dark" ? "light" : "dark");
+});
